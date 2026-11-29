@@ -1,3 +1,14 @@
+diff --git a/crude_json.cpp b/crude_json.cpp
+--- a/crude_json.cpp
++++ b/crude_json.cpp
+@@ -13,6 +13,7 @@
+ # include <iomanip>
+ # include <limits>
+ # include <cstdlib>
++# include <exception>
+ # include <clocale>
+ # include <cmath>
+ # include <cstring>
 diff --git a/imgui_canvas.cpp b/imgui_canvas.cpp
 index 2010ee3..8f20a45 100644
 --- a/imgui_canvas.cpp
