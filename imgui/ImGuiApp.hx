@@ -3,9 +3,9 @@ package imgui;
 #if heaps
 import imgui.ImGui;
 
-#if limen
-import limen.Platform as SdlPlatform;
-import limen.SDLHint;
+#if bael
+import bael.Platform as SdlPlatform;
+import bael.SDLHint;
 #elseif hlsdl
 import sdl.Sdl as SdlPlatform;
 #end
@@ -90,10 +90,10 @@ class ImGuiApp extends hxd.App {
 			w.addResizeEvent(mainWindowResizeTarget);
 		}
 
-		#if (hlsdl || limen)
+		#if (hlsdl || bael)
 		// This hint allows a focus click to also send events. Without this, you have to click a window
 		// once before you can interact with it, which feels really bad.
-		#if limen
+		#if bael
 		SdlPlatform.setHint(SDLHint.SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1");
 		#else
 		SdlPlatform.setHint("SDL_MOUSE_FOCUS_CLICKTHROUGH", "1");
@@ -101,7 +101,7 @@ class ImGuiApp extends hxd.App {
 		io.ConfigDockingTransparentPayload = true;
 
 		for (d in SdlPlatform.getDisplays()) {
-			#if limen
+			#if bael
 			pio.addMonitor({
 				x: d.width,
 				y: d.height
@@ -138,7 +138,7 @@ class ImGuiApp extends hxd.App {
 				d3dDriver.window = w.window;
 				d3dDriver.reset();
 				d3dDriver.init(e.onCreate, !e.hardware);
-				#elseif (hlsdl || limen)
+				#elseif (hlsdl || bael)
 				#if hlsdl
 				var mainWindow = hxd.Window.inst;
 				#end
@@ -225,7 +225,7 @@ class ImGuiApp extends hxd.App {
 		};
 
 		pio.Platform_ShowWindow = (v:ImGuiViewport) -> {
-			#if (hlsdl || limen)
+			#if (hlsdl || bael)
 			if (v.PlatformHandle != null)
 				@:privateAccess v.PlatformHandle.window.visible = true;
 			#end
@@ -238,13 +238,13 @@ class ImGuiApp extends hxd.App {
 			#if hldx
 			var w:dx.Window = @:privateAccess v.PlatformHandle.window;
 			w.setPosition(cast size.x, cast size.y);
-			#elseif (hlsdl || limen)
+			#elseif (hlsdl || bael)
 			@:privateAccess v.PlatformHandle.window.setPosition(cast size.x, cast size.y);
 			#end
 		};
 
 		pio.Platform_GetWindowPos = (v:ImGuiViewport, pos:ImGuiVec2Struct) -> {
-			#if (hlsdl || limen)
+			#if (hlsdl || bael)
 			@:privateAccess
 			{
 				if (v.PlatformHandle != null) {
@@ -303,7 +303,7 @@ class ImGuiApp extends hxd.App {
 		};
 
 		pio.Platform_SetWindowAlpha = (v:ImGuiViewport, alpha:Single) -> {
-			#if (hlsdl || limen)
+			#if (hlsdl || bael)
 			if (v.PlatformHandle != null)
 				@:privateAccess v.PlatformHandle.window.opacity = alpha;
 			#end
@@ -365,7 +365,7 @@ class ImGuiApp extends hxd.App {
 			var oldWin = hxd.Window.getInstance();
 			var w = v.PlatformHandle;
 			w.setCurrent();
-			#if !limen
+			#if !bael
 			@:privateAccess w.window.present();
 			#end
 			oldWin.setCurrent();
@@ -416,7 +416,7 @@ class ImGuiApp extends hxd.App {
 		if (isDisposed)
 			return;
 
-		#if limen
+		#if bael
 		// fix for vulkan
 		if (!engine.driver.isFrameReady())
 			return;

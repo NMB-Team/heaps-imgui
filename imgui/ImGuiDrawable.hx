@@ -16,14 +16,14 @@ import hxd.BufferFormat.Precision;
 import imgui.ImGui;
 
 import hxd.Key;
-#if heaps_nmb
+#if nipa
 import hxd.Key.KeyCode;
 #else
 import hxd.Key in KeyCode;
 #end
 
-#if limen
-import limen.Platform as SdlPlatform;
+#if bael
+import bael.Platform as SdlPlatform;
 #elseif hlsdl
 import sdl.Sdl as SdlPlatform;
 #end
